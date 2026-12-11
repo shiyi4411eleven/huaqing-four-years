@@ -5,6 +5,7 @@
 
 [![Web 在线即玩](https://img.shields.io/badge/在线即玩-GitHub%20Pages-f59e0b?style=for-the-badge)](https://shiyi4411eleven.github.io/huaqing-four-years/)
 [![下载安装包](https://img.shields.io/badge/Windows%20%2F%20Android-Releases-38bdf8?style=for-the-badge)](https://github.com/shiyi4411eleven/huaqing-four-years/releases)
+[![爱发电支持作者](https://img.shields.io/badge/爱发电-支持作者-946ce6?style=for-the-badge)](https://ifdian.net/a/shiyi4411eleven)
 [![开源协议](https://img.shields.io/badge/License-非商业署名开源-10b981?style=for-the-badge)](./LICENSE)
 
 ---
@@ -77,3 +78,9 @@ npm run build
 3. **代码**：`PolyForm Noncommercial License 1.0.0`；**剧情 / 美术 / 原声**：`CC BY-NC-SA 4.0`。
 
 欢迎通过 [Issues](https://github.com/shiyi4411eleven/huaqing-four-years/issues) 或 Pull Request 一起持续迭代升级！
+
+---
+
+## 支持作者（自愿发电）
+
+本作坚持**永久免费开源**、无内购无广告。如果你喜欢这段华清四年的旅程，欢迎通过 [**爱发电（拾一）**](https://ifdian.net/a/shiyi4411eleven) 请作者喝一罐 404 冰橘子汽水，所有支持将用于后续新剧情、新立绘与配音音效升级（单次自愿赞助，不自动续费）。

@@ -3,6 +3,7 @@ import {
   ChevronRight,
   Clock,
   GitBranch,
+  Heart,
   HelpCircle,
   Home,
   MessageCircle,
@@ -629,7 +630,7 @@ export const SettingsModal = memo(function SettingsModal({
       }}
     >
       <View
-        className="vn-panel-in rounded-t-3xl border-t border-amber-200/35 bg-[#0d1324]/96 px-4 pb-7 pt-4 text-white"
+        className="vn-panel-in max-h-[88dvh] overflow-y-auto rounded-t-3xl border-t border-amber-200/35 bg-[#0d1324]/96 px-4 pb-7 pt-4 text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <View className="flex items-center justify-between">
@@ -786,6 +787,39 @@ export const SettingsModal = memo(function SettingsModal({
               </View>
             )
           ) : null}
+
+          <View className="pt-1">
+            <View
+              className="flex cursor-pointer items-center justify-between rounded-2xl border border-violet-300/30 bg-violet-500/12 px-4 py-3"
+              onClick={() => {
+                if (typeof window !== 'undefined') {
+                  window.open('https://ifdian.net/a/shiyi4411eleven', '_blank', 'noopener,noreferrer');
+                }
+              }}
+            >
+              <View className="flex items-center gap-2.5">
+                <Heart size={16} color="#c4b5fd" />
+                <View>
+                  <Text className="block text-sm font-bold text-violet-100">支持作者 · 爱发电</Text>
+                  <Text className="block text-xs text-white/60">永久免费开源 · 欢迎自愿请拾一喝罐橘子汽水</Text>
+                </View>
+              </View>
+              <ChevronRight size={15} color="#c4b5fd" />
+            </View>
+            <View className="mt-2.5 flex items-center justify-between px-1 text-[11px] text-white/45">
+              <Text>原创非商业开源 · 拾一</Text>
+              <Text
+                className="cursor-pointer underline decoration-white/25 underline-offset-2"
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    window.open('https://github.com/shiyi4411eleven/huaqing-four-years', '_blank', 'noopener,noreferrer');
+                  }
+                }}
+              >
+                GitHub 开源仓库
+              </Text>
+            </View>
+          </View>
         </View>
       </View>
     </View>
