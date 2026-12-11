@@ -1,0 +1,43 @@
+{
+  "name": "huaqing-four-years",
+  "version": "27.1.0",
+  "private": false,
+  "type": "module",
+  "description": "《大学模拟器 · 华清四年》— 高自由度 2D 视觉小说 × 校园人生策略模拟游戏（28 结局 · 四轨结算 · 48h 调度 · 跨平台开源版）",
+  "author": "拾一 (shiyi4411eleven)",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/hearing-slice.test.ts tests/v21-audit.test.ts tests/v27-full-audit.test.ts",
+    "test:balance": "tsx tools/audit-balance-baseline.ts --tag AUDIT",
+    "build:mindmap": "tsx tools/build-mindmap.mjs",
+    "verify:privacy": "node tools/verify-privacy.mjs",
+    "electron:dev": "electron .",
+    "electron:build:win": "npm run build && electron-builder --win --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1"
+  }
+}

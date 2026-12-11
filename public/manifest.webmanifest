@@ -1,0 +1,23 @@
+{
+  "name": "大学模拟器 · 华清四年",
+  "short_name": "华清四年",
+  "description": "高自由度 2D 视觉小说 × 校园人生策略模拟游戏（28 结局 · 四轨结算 · 48h 调度）",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

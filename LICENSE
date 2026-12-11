@@ -1,0 +1,106 @@
+# 开源许可与版权声明 / Dual Non-Commercial License
+
+**《大学模拟器 · 华清四年》（Huaqing Four Years）**  
+Copyright © 2026 **拾一 (`shiyi4411eleven`)**. All rights reserved.
+
+本项目开放全部源代码、剧情脚本、美术与原声资产供玩家免费游玩以及开发者学习、研究与非商业二次创作，并采用以下**非商业署名双协议**：
+
+---
+
+## 核心规则摘要（通俗版）
+
+- **你可以免费做**：
+  - 下载、游玩、学习、研究全部源代码与规则引擎；
+  - Fork 仓库、提交 Issue / Pull Request、制作非商业二创番外、MOD、翻译或多平台适配。
+- **你必须遵守**：
+  - **禁止商业盈利**：未经原作者 **拾一 (`shiyi4411eleven`)** 书面许可，严禁将本项目代码、剧情、角色设定、美术原画、海报或配乐用于任何商业用途（包括但不限于收费售卖、内购、广告变现、换皮上架应用商店/游戏平台、倒卖素材包或付费课程分发）；
+  - **改编必须署名原作者**：任何修改、改编、二次分发或衍生作品，必须在显著位置（如项目 README、关于页或启动画面）明确注明原作品名称《大学模拟器 · 华清四年》与原作者 **拾一 (`shiyi4411eleven`)**，并附上原仓库链接 `https://github.com/shiyi4411eleven/huaqing-four-years`；
+  - **相同方式共享**：基于本作品的剧情/美术/音频二次创作须继续沿用非商业署名共享许可（`CC BY-NC-SA 4.0`）。
+
+---
+
+## 第一部分：源代码许可 — PolyForm Noncommercial License 1.0.0
+
+适用范围：`src/`、`electron/`、`tools/`、`tests/` 及项目构建配置文件中的程序源代码。
+
+### PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+#### Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+#### Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to Distribution License and make changes or new works based on the software according to Changes and New Works License.
+
+#### Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted under Changes and New Works License.
+
+#### Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software. For example:
+
+Required Notice: Copyright © 2026 拾一 (shiyi4411eleven) — Original Project: 《大学模拟器 · 华清四年》(https://github.com/shiyi4411eleven/huaqing-four-years). Non-commercial use only; adaptations must retain clear attribution to the original author.
+
+#### Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+
+#### Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+#### Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+#### Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+#### Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+#### Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+#### No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
+
+#### Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+#### Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.
+
+#### No Liability
+
+**As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.**
+
+---
+
+## 第二部分：原创美术、剧情、角色与原声许可 — CC BY-NC-SA 4.0
+
+适用范围：`public/assets/` 全部纯 2D 场景原画、名场面 CG、立绘、头像、28 款典藏结局海报、5 款人物海报、5 首原创配乐，以及 `src/game/` 与 `docs/` 中的全部原创角色设定、剧情对话与世界观文本。
+
+上述全部内容遵循 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, CC BY-NC-SA 4.0）**：
+
+- 完整法律条款：<https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans>
+- 协议要点：
+  1. **署名（BY）**：必须给出原作者 **拾一 (`shiyi4411eleven`)** 与原项目链接的清晰署名，并提供本协议链接，同时说明是否做了修改；
+  2. **非商业性使用（NC）**：不得将本作品或其衍生品用于任何商业或盈利目的；
+  3. **相同方式共享（SA）**：若你对本作品进行改编、续写、重混或二次创作，必须以相同的 `CC BY-NC-SA 4.0` 协议分发你的贡献。
+
+---
+
+## 商业授权联系
+
+如需商业合作、正式平台联运或授权使用，请通过 GitHub Issues 发起联系并取得原作者书面授权。
