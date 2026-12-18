@@ -619,3 +619,75 @@ test('7. v25 电影动态与全场景角色入镜护栏：24 张新增 CG 全注
   );
 });
 
+test('14. 安全姓名拼字盘：3,456 组纯中文组合零重复、零撞名、零敏感词且已彻底移除自由输入框', async () => {
+  const { readFileSync } = await import('node:fs');
+  const {
+    DEFAULT_PLAYER_NAME,
+    isAllowedSafeName,
+    pickRandomSafeName,
+    RESERVED_CAST_NAMES,
+    SAFE_ALL_GIVEN_NAMES,
+    SAFE_DOUBLE_GIVEN_NAMES,
+    SAFE_SINGLE_GIVEN_NAMES,
+    SAFE_SURNAMES,
+    sanitizeSafePlayerName,
+    splitSafePlayerName,
+    TOTAL_SAFE_NAME_COMBINATIONS,
+  } = await import('../src/game/name-picker.ts');
+
+  assert.equal(SAFE_SURNAMES.length, 48);
+  assert.equal(SAFE_SINGLE_GIVEN_NAMES.length, 24);
+  assert.equal(SAFE_DOUBLE_GIVEN_NAMES.length, 48);
+  assert.equal(SAFE_ALL_GIVEN_NAMES.length, 72);
+  assert.equal(TOTAL_SAFE_NAME_COMBINATIONS, 48 * 72);
+  assert.equal(new Set(SAFE_SURNAMES).size, SAFE_SURNAMES.length, 'Surnames must be unique');
+  assert.equal(
+    new Set(SAFE_ALL_GIVEN_NAMES).size,
+    SAFE_ALL_GIVEN_NAMES.length,
+    'Given names must be unique',
+  );
+
+  // 全部 3,456 组必须为纯中文 2~3 字、不与游戏角色重名、不含平台高敏/人物名组合
+  const FORBIDDEN_COMBOS = new Set([
+    ...RESERVED_CAST_NAMES,
+    '张一鸣',
+    '刘鹤轩',
+    '秦朗',
+    '黄安',
+  ]);
+  let comboCount = 0;
+  for (const s of SAFE_SURNAMES) {
+    assert.match(s, /^[\u4e00-\u9fa5]$/, `Invalid surname: ${s}`);
+    for (const g of SAFE_ALL_GIVEN_NAMES) {
+      assert.match(g, /^[\u4e00-\u9fa5]{1,2}$/, `Invalid given name: ${g}`);
+      const full = `${s}${g}`;
+      assert.ok(!FORBIDDEN_COMBOS.has(full), `Forbidden combo found: ${full}`);
+      assert.equal(isAllowedSafeName(full), true, `Combo should be allowed: ${full}`);
+      assert.deepEqual(splitSafePlayerName(full), { surname: s, givenName: g });
+      comboCount += 1;
+    }
+  }
+  assert.equal(comboCount, 3456);
+
+  // 非法输入 / 敏感词 / 特殊字符 / 外链 / 撞名均必须被回退为默认「林晨」
+  for (const bad of ['', '   ', '12345', 'vx1380000', '苏晚晴', '林鹿鸣', '张一鸣', '测试敏感词', 'abc']) {
+    assert.equal(isAllowedSafeName(bad), false, `Must reject: ${bad}`);
+    assert.equal(sanitizeSafePlayerName(bad), DEFAULT_PLAYER_NAME, `Must fallback to default: ${bad}`);
+  }
+
+  for (let i = 0; i < 40; i++) {
+    const picked = pickRandomSafeName(DEFAULT_PLAYER_NAME);
+    assert.equal(isAllowedSafeName(picked), true, `Random name must be allowed: ${picked}`);
+  }
+
+  // 确认建档页已彻底移除自由文本 <Input / <Textarea
+  const setupSrc = readFileSync(
+    new URL('../src/components/title-setup-screens.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.equal(setupSrc.includes('<Input'), false, 'SetupScreen must not render free-text <Input>');
+  assert.equal(setupSrc.includes('<Textarea'), false, 'SetupScreen must not render <Textarea>');
+  assert.ok(setupSrc.includes('自选拼字'), 'SetupScreen must expose the safe surname+given-name picker');
+});
+
+

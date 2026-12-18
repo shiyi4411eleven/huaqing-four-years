@@ -83,6 +83,7 @@ import {
   saveMotionMode,
   type MotionMode,
 } from '@/game/motion';
+import { sanitizeSafePlayerName } from '@/game/name-picker';
 import { previewCollectorPoster, saveCollectorPosterToAlbum } from '@/game/poster-export';
 import { prefetchStageImage } from '@/game/preload';
 import {
@@ -429,7 +430,7 @@ export default function IndexPage() {
     ensureBgmPlay();
     setPreservedChallengeNote(null);
     setInspectedHearingDocId(null);
-    setState((prev) => createInitialSagaState(prev.playerName || '林晨'));
+    setState((prev) => createInitialSagaState(sanitizeSafePlayerName(prev.playerName)));
     setViewMode('play');
     setActiveModal('none');
   }, [ensureBgmPlay]);
@@ -670,7 +671,7 @@ export default function IndexPage() {
   const handleStartFromSetup = useCallback(() => {
     ensureBgmPlay();
     const cur = stateRef.current;
-    const cleanName = cur.playerName.trim() || '林晨';
+    const cleanName = sanitizeSafePlayerName(cur.playerName);
     const next = startUniversityWithOpening(cur, cleanName, selectedOpeningId);
     const chosenOpen = DAY1_OPENING_CHOICES.find((c) => c.id === selectedOpeningId);
     const openBg = resolveSceneByKey(chosenOpen?.sceneKey) ?? GAME_ASSETS.scenes.dormNight;
@@ -780,7 +781,7 @@ export default function IndexPage() {
   }, []);
 
   const handleSetupChangeName = useCallback((name: string) => {
-    setState((prev) => ({ ...prev, playerName: name }));
+    setState((prev) => ({ ...prev, playerName: sanitizeSafePlayerName(name) }));
   }, []);
 
   const handleSetupReroll = useCallback(() => {
